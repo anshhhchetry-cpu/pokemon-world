@@ -1,138 +1,192 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pokémon World</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
-            background-color: #101827;
+            background: #0b1020;
             color: white;
-            font-family: Arial;
+            font-family: Arial, sans-serif;
         }
 
         header {
-            background-color: #ef4444;
-            padding: 20px;
-            text-align: center;
+            background: #111a30;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
         }
 
-        nav {
-            background-color: #263449;
-            padding: 15px;
-            text-align: center;
+        header h1 {
+            color: #ffcc00;
+            margin: 0;
         }
 
         nav a {
             color: white;
             text-decoration: none;
-            margin: 15px;
+            margin: 10px;
+            font-weight: bold;
         }
 
-        .welcome {
+        nav a:hover {
+            color: #ffcc00;
+        }
+
+        .hero {
+            padding: 75px 20px;
             text-align: center;
-            padding: 65px 15px;
+            background: linear-gradient(135deg, #172554, #7f1d1d);
         }
 
-        .welcome h2 {
-            font-size: 35px;
+        .hero h2 {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #e2e8f0;
+            font-size: 18px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ffcc00;
+            color: #111827;
+            padding: 14px 25px;
+            margin-top: 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: white;
+        }
+
+        .section {
+            padding: 40px 8%;
+            text-align: center;
+        }
+
+        .section h2 {
+            color: #ffcc00;
+            font-size: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: #17233b;
+            padding: 20px;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            background: #263858;
+        }
+
+        .card img {
+            width: 130px;
+            height: 130px;
+            object-fit: contain;
+        }
+
+        .card p {
             color: #38bdf8;
         }
 
-        .welcome p {
-            color: #cbd5e1;
-            font-size: 17px;
-        }
-
-        button {
-            background-color: #ef4444;
-            color: white;
-            border: none;
-            padding: 14px 25px;
-            border-radius: 8px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
         footer {
+            background: #111a30;
             text-align: center;
-            padding: 20px;
-            color: gray;
+            padding: 25px;
+            color: #94a3b8;
         }
     </style>
 </head>
 
 <body>
 
-    <header>
-        <h1>⚡ Pokémon World ⚡</h1>
-        <p>Explore the World of Pokémon!</p>
-    </header>
+<header>
+    <h1>⚡ Pokémon World</h1>
 
     <nav>
         <a href="index.html">Home</a>
-        <a href="#pokedex">Pokédex</a>
-        <a href="#about">About</a>
+        <a href="pokedex.html">Pokédex</a>
     </nav>
+</header>
 
-    <section class="welcome">
+<section class="hero">
 
-<section style="text-align:center; padding:30px;">
+    <h2>Welcome, Trainer!</h2>
 
-    <h2 style="color:#38bdf8;">Featured Pokémon</h2>
+    <p>
+        Discover Pokémon, explore their abilities
+        and begin your adventure.
+    </p>
 
-    <div style="display:inline-block; background:#263449;
-    padding:15px; margin:10px; border-radius:15px;">
-        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png"
-        width="120">
-        <h3>Pikachu</h3>
-        <p>Electric Type</p>
-    </div>
+    <a href="pokedex.html" class="btn">
+        Explore Pokédex →
+    </a>
 
-    <div style="display:inline-block; background:#263449;
-    padding:15px; margin:10px; border-radius:15px;">
-        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/6.png"
-        width="120">
-        <h3>Charizard</h3>
-        <p>Fire / Flying</p>
-    </div>
+</section>
 
-    <div style="display:inline-block; background:#263449;
-    padding:15px; margin:10px; border-radius:15px;">
-        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/448.png"
-        width="120">
-        <h3>Lucario</h3>
-        <p>Fighting / Steel</p>
-    </div>
+<section class="section">
 
-    <div style="display:inline-block; background:#263449;
-    padding:15px; margin:10px; border-radius:15px;">
-        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/658.png"
-        width="120">
-        <h3>Greninja</h3>
-        <p>Water / Dark</p>
+    <h2>⭐ Featured Pokémon</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png">
+            <h3>Pikachu</h3>
+            <p>Electric Type</p>
+        </div>
+
+        <div class="card">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/6.png">
+            <h3>Charizard</h3>
+            <p>Fire / Flying</p>
+        </div>
+
+        <div class="card">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/448.png">
+            <h3>Lucario</h3>
+            <p>Fighting / Steel</p>
+        </div>
+
+        <div class="card">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/658.png">
+            <h3>Greninja</h3>
+            <p>Water / Dark</p>
+        </div>
+
     </div>
 
 </section>
 
-        <h2>Welcome, Pokémon Trainer!</h2>
-
-        <p>
-            Discover Pokémon from different regions,
-            explore their abilities and learn about
-            your favourite Pokémon.
-        </p>
-
-        <button onclick="window.location.href='pokedex.html'">
-    Explore Pokédex
-</button>
-
-    </section>
-
-    <footer>
-        <p>Pokémon World | Unofficial Fan Website</p>
-    </footer>
+<footer>
+    <p>Pokémon World | Unofficial Fan Website</p>
+    <p>Made by a Pokémon fan ⚡</p>
+</footer>
 
 </body>
 </html>

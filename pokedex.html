@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pokédex - Pokémon World</title>
+
+    <style>
+        body {
+            background: #101827;
+            color: white;
+            font-family: Arial;
+            margin: 0;
+            text-align: center;
+        }
+
+        header {
+            background: #ef4444;
+            padding: 20px;
+        }
+
+        input {
+            padding: 12px;
+            width: 250px;
+            border-radius: 8px;
+            border: none;
+            margin: 20px;
+        }
+
+        #pokemon-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .card {
+            background: #263449;
+            border-radius: 15px;
+            padding: 15px;
+        }
+
+        .card img {
+            width: 120px;
+        }
+
+        .card p {
+            color: #38bdf8;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>⚡ Pokémon Pokédex ⚡</h1>
+    <p>Discover Pokémon from every generation!</p>
+</header>
+
+<input
+    type="text"
+    id="search"
+    placeholder="Search Pokémon..."
+>
+
+<div id="pokemon-container">
+    Loading Pokémon...
+</div>
+
+<script>
+const container = document.getElementById("pokemon-container");
+const search = document.getElementById("search");
+
+let allPokemon = [];
+
+async function loadPokemon() {
+    try {
+        const response = await fetch(
+            "https://pokeapi.co/api/v2/pokemon?limit=1025"
+        );
+
+        const data = await response.json();
+
+        allPokemon = data.results;
+
+        displayPokemon(allPokemon);
+
+    } catch (error) {
+        container.innerHTML =
+            "Could not load Pokémon. Check your internet connection.";
+    }
+}
+
+function displayPokemon(pokemonList) {
+
+    container.innerHTML = "";
+
+    pokemonList.forEach((pokemon) => {
+
+        const id = pokemon.url.split("/")[6];
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png">
+            <h3>${pokemon.name.toUpperCase()}</h3>
+            <p>#${id}</p>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+search.addEventListener("input", () => {
+
+    const value = search.value.toLowerCase();
+
+    const filtered = allPokemon.filter(pokemon =>
+        pokemon.name.includes(value)
+    );
+
+    displayPokemon(filtered);
+
+});
+
+loadPokemon();
+</script>
+
+</body>
+</html>

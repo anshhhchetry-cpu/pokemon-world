@@ -345,7 +345,12 @@ function showMore() {
 
         const card = document.createElement("div");
         card.className = "card";
+card.style.cursor = "pointer";
 
+card.addEventListener("click", () => {
+    window.location.href =
+        "pokemon.html?name=" + encodeURIComponent(pokemon.name);
+});
         const image = document.createElement("img");
 
         image.src =
